@@ -2,9 +2,13 @@
 
 **Local trade, less waste.**
 
+**Live preview:** [Open Kirana Connect](https://kirana-connect-2351b.web.app)
+
+This is a static Firebase-hosted PWA demo. Sign-in is simulated and data stays in the current browser; the API-backed multi-user services are not deployed.
+
 Kirana Connect is a mobile-first neighbourhood business platform for independent shops, reuse organizations, customers, local vendors, job seekers, and tourism operators. It connects everyday shop operations with local discovery and a flagship **Waste-to-Value** workflow: identify eligible surplus, find a nearby reuse buyer, coordinate pickup, and record the outcome.
 
-> **Project stage:** working local prototype. The project has implemented local workflows and passed local verification, but it is **not production-ready**. There is no confirmed public deployment, paying customer base, completed field pilot, or independently measured impact. Market, pricing, and adoption ideas below are hypotheses to validate.
+> **Project stage:** working local prototype with a public static demo; **not production-ready**. There are no confirmed paying customers, completed field pilot, or independently measured impact. Market, pricing, and adoption ideas below are hypotheses to validate.
 
 **Pitch document:** [Kirana Connect 20-page pitch](./Kirana_Connect_Pitch_20_Pages.docx)
 
@@ -178,6 +182,32 @@ docker compose exec api python -m app.seed
 
 The browser-only demo can run without an API URL, but it uses device-local storage and does not provide equivalent persistence for every API-backed workflow.
 
+## Firebase Hosting: free installable preview
+
+The app already includes a web-app manifest and service worker. Its **PWA** is the recommended downloadable/installable option for this project: users can install it from a supported browser on Android and desktop, or add it to the Home Screen on iPhone. It remains a web app, requires internet for API-backed workflows, and is not an APK or app-store release.
+
+The Firebase **Spark** plan can host a static frontend preview, but this deployment does not include the FastAPI backend, PostgreSQL, Redis, or notification worker. The hosted preview therefore runs in local-demo mode: sign-in is simulated and changes stay in that browser. Do not use it for real users or sensitive business/customer data. Firebase App Hosting for Next.js requires the pay-as-you-go Blaze plan; the full stack cannot be promised at $0.
+
+1. Create a Firebase project in the [Firebase Console](https://console.firebase.google.com/) and keep it on the no-cost Spark plan. Enable Firebase Hosting. Record the project ID; do not share service-account keys or other secrets.
+2. From the repository root, sign in to Firebase CLI:
+
+   ```powershell
+   npx -y firebase-tools@latest --interactive login --reauth
+   ```
+
+3. Build the static frontend and deploy Hosting, substituting your project ID:
+
+   ```powershell
+   $env:KIRANA_FIREBASE_STATIC = "1"
+   $env:NEXT_PUBLIC_API_URL = ""
+   npm --prefix frontend run build
+   npx firebase-tools deploy --only hosting --project YOUR_FIREBASE_PROJECT_ID
+   ```
+
+   The command deploys the contents of `frontend/out`, using the project configuration in `firebase.json`. Install the PWA from the resulting HTTPS Firebase Hosting URL. When finished, close the terminal or clear the two environment variables.
+
+This Firebase route is a public demo only. A complete multi-user release needs an API and persistent database/worker deployment, real OTP provider configuration, production CORS settings, and end-to-end testing. Moving the API to Cloud Run or using Firebase App Hosting requires enabling Google Cloud billing; free-tier quotas are not a guarantee of zero charges.
+
 ## Demo accounts and seeded data
 
 All seeded demo accounts use the local mock OTP **`123456`**. Select the corresponding role in the sign-in flow.
@@ -245,7 +275,7 @@ Report transferred quantities separately from estimated waste avoided. Publish a
 
 Kirana Connect is **not production-ready**. Outstanding gates include:
 
-- public frontend/API deployment, first hosted CI run, and production CORS verification;
+- public API deployment, first hosted CI run, and production CORS verification;
 - PostgreSQL/Redis runtime checks, worker operations, and backup/restore drills;
 - real OTP provider credentials, monitoring, incident response, and operational support;
 - push/SMS delivery, upload storage and validation, request-ID/audit logging, and user export/delete controls;

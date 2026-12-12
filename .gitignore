@@ -11,6 +11,7 @@ out/
 build/
 coverage/
 *.tsbuildinfo
+.firebase/
 
 # Python environments, bytecode, and test/lint caches
 __pycache__/

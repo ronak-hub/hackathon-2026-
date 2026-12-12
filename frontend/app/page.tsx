@@ -803,6 +803,11 @@ export default function Home() {
           </div>
         </header>
 
+        {!apiEnabled() && <div className="notice-panel" role="status" style={{ margin: "16px 24px 0", borderLeft: "4px solid #ec784e" }}>
+          <h2 className="notice-title">Public preview · local demo</h2>
+          <p className="notice-text">Sign-in is simulated and changes stay in this browser; nothing is shared with other users. Do not enter personal, financial, or real customer data. Live multi-user features require the separate API backend.</p>
+        </div>}
+
         <div className="content">
           {section === "Overview" && <>
             <div className="heading-row"><div><p className="eyebrow">Friday · 11 December 2026</p><h1 className="page-heading serif">{signedIn ? "Good morning, Lakshita." : "Welcome to Kirana Connect."}</h1><p className="subheading">{signedIn ? "A clear view of today's shop, stock and neighbourhood." : "Explore local business tools and neighbourhood resources. Sign in to manage your shop."}</p></div><button className="primary-button" onClick={() => setModal(signedIn ? "listing" : "login")}><span aria-hidden="true">＋</span> {signedIn ? "List surplus" : "Sign in"}</button></div>
