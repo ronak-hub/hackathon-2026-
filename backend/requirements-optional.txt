@@ -1,0 +1,9 @@
+# Planned module dependencies; install only when implementing these features.
+anthropic>=0.40,<1.0
+Pillow>=10.2,<13
+pytesseract>=0.3.10,<1.0
+reportlab>=4.0,<5
+boto3>=1.34,<2
+pywebpush>=2.0,<3
+geopy>=2.4,<3
+python-dateutil>=2.9,<3

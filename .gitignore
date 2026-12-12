@@ -1,0 +1,30 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# JavaScript dependencies and generated output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# Python environments, bytecode, and test/lint caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases and generated reports
+*.db
+*.sqlite
+*.sqlite3
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Operating system files
+.DS_Store

@@ -1,0 +1,17 @@
+{
+  "name": "Kirana Connect",
+  "short_name": "Kirana",
+  "description": "Local trade, less waste.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f4ed",
+  "theme_color": "#174a39",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
